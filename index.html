@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mosun Cafe | Premium Dining & Catering Ijebu Ode</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #d4af37;
+        --secondary: #5d4037;
+        --light: #fff8e1;
+        --dark: #212121;
+        --white: #ffffff;
+        --success: #25d366; /* WhatsApp Green */
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        scroll-behavior: smooth;
+        background-color: var(--white);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+      }
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 2rem;
+      }
+
+      /* --- Navigation --- */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 10%;
+        background: var(--white);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      .logo {
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: var(--secondary);
+        text-transform: uppercase;
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+      .nav-links li a {
+        text-decoration: none;
+        color: var(--dark);
+        margin-left: 2rem;
+        font-weight: 600;
+        transition: var(--transition);
+        font-size: 0.9rem;
+      }
+      .nav-links li a:hover {
+        color: var(--primary);
+      }
+
+      /* --- Hero --- */
+      .hero {
+        height: 85vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1350&q=80")
+            center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--white);
+        padding-top: 80px;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* --- Buttons --- */
+      .btn {
+        padding: 0.8rem 2rem;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: var(--white);
+      }
+      .btn-secondary {
+        background: transparent;
+        border: 2px solid var(--white);
+        color: var(--white);
+        margin-left: 1rem;
+      }
+
+      /* --- Sections --- */
+      section {
+        padding: 5rem 0;
+      }
+      .section-title {
+        text-align: center;
+        margin-bottom: 3.5rem;
+      }
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 10px;
+      }
+      .bg-light {
+        background: var(--light);
+      }
+
+      /* --- Features/Accessibility Grid --- */
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+      }
+      .info-card {
+        background: var(--white);
+        padding: 1.5rem;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+      .info-card i {
+        color: var(--primary);
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+      }
+      .info-card h4 {
+        font-size: 1rem;
+        color: var(--secondary);
+      }
+
+      /* --- Updated Menu --- */
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .menu-category {
+        background: var(--white);
+        border: 1px solid #eee;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .menu-header {
+        background: var(--secondary);
+        color: var(--white);
+        padding: 1rem;
+        text-align: center;
+      }
+      .menu-list {
+        padding: 1.5rem;
+        list-style: none;
+      }
+      .menu-list li {
+        padding: 10px 0;
+        border-bottom: 1px dashed #ddd;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .menu-list li:last-child {
+        border: none;
+      }
+      .tag {
+        font-size: 0.7rem;
+        background: var(--primary);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 10px;
+        margin-left: 10px;
+      }
+
+      /* --- Testimonials --- */
+      .testimonial-slider {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .testimonial-card {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 15px;
+        position: relative;
+        border-left: 5px solid var(--primary);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      .testimonial-card p {
+        font-style: italic;
+        font-size: 0.95rem;
+      }
+      .testimonial-card .author {
+        margin-top: 1rem;
+        font-weight: bold;
+        color: var(--secondary);
+        display: block;
+      }
+
+      /* --- Contact & Amenities --- */
+      .contact-flex {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 4rem;
+      }
+      .amenity-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .amenity-item {
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+      }
+      .amenity-item i {
+        color: var(--success);
+        margin-right: 8px;
+      }
+
+      /* --- WhatsApp Float --- */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--success);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 2000;
+        transition: var(--transition);
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        color: white;
+      }
+
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 3rem 0;
+        text-align: center;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .contact-flex {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="https://wa.me/2349069655612"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav class="navbar">
+      <div class="logo">Mosun <span>Cafe</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Experience</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#catering">Catering & Cakes</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header id="home" class="hero">
+      <div class="hero-content container">
+        <h1>Experience Premium Local Dining in Ijebu Ode</h1>
+        <p>
+          Delicious meals, great cocktails, and a trendy rooftop atmosphere.
+          Whether it's a quick bite, a romantic dinner, or a family birthday, we
+          provide the perfect setting.
+        </p>
+        <div class="hero-btns">
+          <a href="#menu" class="btn btn-primary">View Menu</a>
+          <a href="#contact" class="btn btn-secondary">Visit Us Today</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="bg-light">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Choose Mosun Cafe?</h2>
+          <p>
+            High-class building with a local concept in the heart of Ijebu Ode.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="info-card">
+            <i class="fas fa-wheelchair"></i>
+            <h4>Fully Accessible</h4>
+            <p>Car park, entrance, & seating</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-cocktail"></i>
+            <h4>Great Cocktails</h4>
+            <p>Plus Happy Hour deals</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-city"></i>
+            <h4>Rooftop Seating</h4>
+            <p>Trendy & Upmarket vibes</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-child"></i>
+            <h4>Kid Friendly</h4>
+            <p>Kids' menu & spacious area</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-car"></i>
+            <h4>Plenty Parking</h4>
+            <p>Free lot & street parking</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-leaf"></i>
+            <h4>Vegan Options</h4>
+            <p>Vegetarian & Halal available</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-wifi"></i>
+            <h4>Sports & More</h4>
+            <p>Live games & cozy atmosphere</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-utensils"></i>
+            <h4>All Occasions</h4>
+            <p>Breakfast to Late-night food</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Signature Menu</h2>
+          <p>Locally made foods, world-class pastries, and premium desserts.</p>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-category">
+            <div class="menu-header"><h3>Main Dishes</h3></div>
+            <ul class="menu-list">
+              <li>Ofada Rice <span class="tag">Must Try!</span></li>
+              <li>Jollof Rice & Fried Rice with Turkey</li>
+              <li>White Rice Ball and Chicken</li>
+              <li>Beef Soup of the Day</li>
+              <li>Spaghetti Special</li>
+              <li>Fried Rice Plantain Spice</li>
+            </ul>
+          </div>
+          <div class="menu-category">
+            <div class="menu-header"><h3>Pastries & Snacks</h3></div>
+            <ul class="menu-list">
+              <li>Mosun Signature Chicken Pie</li>
+              <li>Meatpie</li>
+              <li>Mince Pie</li>
+              <li>Sausage Roll</li>
+              <li>Roast Beef Sandwich</li>
+              <li>Chicken Noodle Soup</li>
+            </ul>
+          </div>
+          <div class="menu-category">
+            <div class="menu-header"><h3>Cakes & Desserts</h3></div>
+            <ul class="menu-list">
+              <li>Custom Birthday Cakes</li>
+              <li>Great Desserts</li>
+              <li>Ice Cream & Sodas</li>
+              <li>Small Plates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catering" class="bg-light">
+      <div class="container" style="text-align: center">
+        <div class="section-title"><h2>Catering & Events</h2></div>
+        <p style="max-width: 800px; margin: 0 auto 30px">
+          <strong>Mosun Cafe Frozen & Catering Service:</strong> We provide
+          top-tier catering for weddings, birthdays, and corporate events. Our
+          cakes are beautifully designed, soft, rich, and made to perfection.
+          Private dining rooms available for your special moments.
+        </p>
+        <a href="tel:+2349069655612" class="btn btn-primary"
+          ><i class="fas fa-phone"></i> Call to Order: +234 906 965 5612</a
+        >
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-title"><h2>What Our Guests Say</h2></div>
+        <div class="testimonial-slider">
+          <div class="testimonial-card">
+            <p>
+              "High class building with a Local Concept. A Very nice place with
+              a wide variety of food. The service was also courteous. Highly
+              recommended!"
+            </p>
+            <span class="author">— Local Guide</span>
+          </div>
+          <div class="testimonial-card">
+            <p>
+              "I was told to go here for good food and I wasn't disappointed.
+              Try their ofada. It's a must buy! Kid friendly and family friendly
+              with pretty good parking."
+            </p>
+            <span class="author">— Visitor Review</span>
+          </div>
+          <div class="testimonial-card">
+            <p>
+              "Mosun café chicken pie is the best and one in town in the entire
+              environs of Ijebu Ode. Snacks are nice and not expensive."
+            </p>
+            <span class="author">— Pastry Lover</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-flex">
+          <div class="contact-info">
+            <h2 style="color: var(--secondary); margin-bottom: 20px">
+              Visit Us
+            </h2>
+            <p><strong>Mosun Cafe Ijebu Ode</strong></p>
+            <p>
+              <i
+                class="fas fa-map-marker-alt"
+                style="color: var(--primary)"
+              ></i>
+              Araromi street, Ijebu Ode, Ogun State, Nigeria
+            </p>
+            <p>
+              <i class="fas fa-phone" style="color: var(--primary)"></i>
+              <a
+                href="tel:+2349069655612"
+                style="text-decoration: none; color: inherit"
+                >+234 906 965 5612</a
+              >
+            </p>
+
+            <div class="amenity-list">
+              <div class="amenity-item">
+                <i class="fas fa-check-circle"></i> Dine-in / Takeaway
+              </div>
+              <div class="amenity-item">
+                <i class="fas fa-check-circle"></i> Delivery Available
+              </div>
+              <div class="amenity-item">
+                <i class="fas fa-check-circle"></i> Drive-through
+              </div>
+              <div class="amenity-item">
+                <i class="fas fa-check-circle"></i> Accepts Credit Cards
+              </div>
+            </div>
+
+            <div
+              style="
+                margin-top: 30px;
+                border-radius: 10px;
+                overflow: hidden;
+                height: 200px;
+                border: 1px solid #ddd;
+              "
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.67384157!2d3.9189914!3d6.8087114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10395349f733190b%3A0xe541703e7e88414a!2sIjebu%20Ode!5e0!3m2!1sen!2sng!4v1647432000000!5m2!1sen!2sng"
+                width="100%"
+                height="100%"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <form
+            id="contactForm"
+            style="background: var(--light); padding: 2rem; border-radius: 15px"
+          >
+            <h3 style="margin-bottom: 1.5rem">Book a Table or Event</h3>
+            <input
+              type="text"
+              placeholder="Your Name"
+              style="
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+              "
+              required
+            />
+            <input
+              type="email"
+              placeholder="Email Address"
+              style="
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+              "
+              required
+            />
+            <select
+              style="
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+              "
+            >
+              <option>Table Reservation</option>
+              <option>Catering Inquiry</option>
+              <option>Cake Order</option>
+              <option>General Question</option>
+            </select>
+            <textarea
+              placeholder="Message (Please mention date and time for reservations)"
+              rows="5"
+              style="
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+              "
+              required
+            ></textarea>
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>© 2026 Mosun Cafe Ijebu Ode. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7">
+          Quality Nigerian Cuisine, World-Class Pastries, and Premium Service.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert(
+            "Thank you for your message! Mosun Cafe will contact you shortly to confirm your request.",
+          );
+          this.reset();
+        });
+    </script>
+  </body>
+</html>
